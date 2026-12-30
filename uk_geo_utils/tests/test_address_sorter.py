@@ -101,6 +101,29 @@ class AddressSorterTest(TestCase):
 
         self.assertEqual(expected, result)
 
+    def test_mixed_number_suffixes(self):
+        labels = ["3A", "4A", "11", "11A", "12", "13", "14", "15", "18A", "18B"]
+        expected = [
+            Address(id=i, address=f"{number} Foo Street")
+            for i, number in enumerate(labels)
+        ]
+
+        sorter = AddressSorter(list(reversed(expected)))
+
+        self.assertEqual(expected, sorter.natural_sort())
+
+    def test_number_suffix_before_comma(self):
+        expected = [
+            Address(id=1, address="10, 20 First Street"),
+            Address(id=2, address="10a, 20 First Street"),
+            Address(id=3, address="10B, 20 First Street"),
+            Address(id=4, address="11, 20 First Street"),
+        ]
+
+        sorter = AddressSorter(list(reversed(expected)))
+
+        self.assertEqual(expected, sorter.natural_sort())
+
     def test_prefixed_numbers(self):
         # Prefixed numbers (e.g: flats) should sort by number
         in_list = [
