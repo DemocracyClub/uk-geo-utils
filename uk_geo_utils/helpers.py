@@ -294,15 +294,13 @@ class AddressSorter:
 
     def swap_fields(self, item):
         lst = self.alphanum_key(item)
-        # swap things about so we can sort by street name, house number
-        # instead of house number, street name
-        if (
-            len(lst) > 1
-            and isinstance(lst[0], int)
-            and isinstance(lst[1], str)
-            and (lst[1][0].isspace() or lst[1][0] == ",")
-        ):
-            lst[0], lst[1] = lst[1], lst[0]
+        # Sort by street, house number and then any single-letter suffix.
+        # Keep the separator so numbered buildings still group together.
+        if len(lst) > 1 and isinstance(lst[0], int) and isinstance(lst[1], str):
+            match = re.match(r"([A-Za-z]?)([\s,].*)", lst[1], re.DOTALL)
+            if match:
+                suffix, street = match.groups()
+                lst[:2] = [street, lst[0], suffix.upper()]
         if len(lst) > 1 and isinstance(lst[0], int) and isinstance(lst[1], int):
             lst[0], lst[1] = lst[1], lst[0]
         if isinstance(lst[0], int):

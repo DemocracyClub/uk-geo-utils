@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Sort house numbers with a letter suffix alongside plain numbers on the same street, e.g. 11, 11A, 12.
+
 ## :package: [0.19.1](https://pypi.org/project/uk-geo-utils/0.19.1/) - 2025-03-04
 
 * Missing migration for ONSPD field help text
